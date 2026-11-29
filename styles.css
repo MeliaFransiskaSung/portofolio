@@ -600,16 +600,26 @@ button {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1.12fr 0.95fr;
-  align-items: center;
-  gap: 24px;
+  grid-template-columns: 1.12fr 0.88fr;
+  align-items: start;
+  gap: 20px;
+}
+
+.about-text {
+  text-align: left;
 }
 
 .about-text .section-title {
   margin-bottom: 14px;
+  text-align: left;
 }
 
 .body-copy {
+  max-width: 100%;
+  margin-inline: 0;
+  text-align: justify;
+  text-justify: inter-word;
+  text-wrap: pretty;
   font-size: 0.9rem;
   color: var(--text-body);
   line-height: 1.65;
@@ -621,13 +631,23 @@ button {
   font-size: 1.48rem;
   font-weight: 700;
   color: var(--navy-dark);
-  transform: rotate(-3deg);
-  display: inline-block;
+  display: block;
+  margin: 0 0 8px;
+  text-align: center;
+  animation: image-float 4.2s ease-in-out infinite;
+}
+
+.about-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .cv-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
   margin-top: 16px;
 }
@@ -645,6 +665,7 @@ button {
   color: #ffffff;
   box-shadow: var(--shadow-soft);
   transition: transform 0.2s ease, background-color 0.2s ease;
+  animation: image-float 4.8s ease-in-out -1s infinite;
 }
 
 .cv-preview:hover {
@@ -660,9 +681,11 @@ button {
 .about-visual {
   position: relative;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding-top: 10px;
+  padding-top: 48px;
+  transform: none;
 }
 
 .doodle-heart {
@@ -683,9 +706,9 @@ button {
 
 .profile-frame {
   position: relative;
-  width: 196px;
-  height: 196px;
-  border-radius: 50%;
+  width: 230px;
+  height: 270px;
+  border-radius: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -695,7 +718,7 @@ button {
 .profile-wave-ring {
   position: absolute;
   inset: -8px;
-  border-radius: 54% 46% 48% 52% / 48% 54% 46% 52%;
+  border-radius: 28px;
   background: linear-gradient(145deg, var(--blue-soft) 0%, #ffffff 55%, var(--blue-sky) 100%);
   box-shadow: var(--shadow-soft);
   z-index: 0;
@@ -704,9 +727,9 @@ button {
 .profile-photo-mask {
   position: relative;
   z-index: 1;
-  width: 182px;
-  height: 182px;
-  border-radius: 50%;
+  width: 214px;
+  height: 254px;
+  border-radius: 18px;
   overflow: hidden;
   border: 4px solid #ffffff;
 }
@@ -718,6 +741,12 @@ button {
   object-position: 50% 42%;
   transform: scale(2.55);
   transform-origin: 50% 48%;
+}
+
+.profile-sparkles {
+  width: 96px;
+  height: 30px;
+  margin-top: 12px;
 }
 
 /* ==================== C. MY SKILLS SECTION ==================== */
@@ -1217,6 +1246,7 @@ button {
   line-height: 1.08;
   letter-spacing: -0.03em;
   color: var(--navy-dark);
+  animation: image-float 5s ease-in-out -1.5s infinite;
 }
 
 .contact-headline span {
@@ -1625,6 +1655,7 @@ button {
   .about-visual {
     order: -1;
     margin-bottom: 6px;
+    padding-top: 10px;
   }
 
   .skills-grid-layout,
@@ -1666,6 +1697,9 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .wave,
   .script-name-track,
+  .script-cta,
+  .cv-preview,
+  .contact-headline,
   .profile-frame,
   .project-thumb-wrap,
   .collage-frame,
