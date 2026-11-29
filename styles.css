@@ -636,10 +636,11 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 12px 19px;
+  padding: 12px;
   border-radius: 999px;
   font-size: 0.96rem;
   font-weight: 700;
+  white-space: nowrap;
   background: var(--royal-accent);
   color: #ffffff;
   box-shadow: var(--shadow-soft);
