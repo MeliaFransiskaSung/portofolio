@@ -279,6 +279,54 @@ button {
   transform-origin: bottom right;
 }
 
+@supports (d: path("M0 0")) {
+  .wave-hero-tr {
+    animation: none;
+  }
+
+  .wave-hero-tr path:nth-child(1) {
+    animation: hero-water-wave-back 7s ease-in-out infinite alternate;
+  }
+
+  .wave-hero-tr path:nth-child(2) {
+    animation: hero-water-wave-front 8s ease-in-out -2s infinite alternate;
+  }
+
+  .wave-hero-tr path:nth-child(3) {
+    animation: hero-water-wave-line 9s ease-in-out -1s infinite alternate;
+  }
+}
+
+@keyframes hero-water-wave-back {
+  from {
+    d: path("M90 0 C108 62 162 92 232 90 C312 87 355 142 420 178 V0 H90 Z");
+  }
+
+  to {
+    d: path("M90 0 C102 68 156 104 232 96 C306 88 360 134 420 166 V0 H90 Z");
+  }
+}
+
+@keyframes hero-water-wave-front {
+  from {
+    d: path("M148 0 C160 72 228 96 298 94 C360 92 394 128 420 154 V0 H148 Z");
+  }
+
+  to {
+    d: path("M148 0 C153 66 220 104 294 100 C350 96 396 120 420 146 V0 H148 Z");
+  }
+}
+
+@keyframes hero-water-wave-line {
+  from {
+    d: path("M68 0 C92 76 158 124 248 118 C325 113 380 165 420 214");
+  }
+
+  to {
+    d: path("M68 0 C86 70 154 136 244 126 C318 118 378 156 420 202");
+  }
+}
+
 @keyframes wave-drift {
   0%,
   100% {
@@ -420,11 +468,25 @@ button {
   position: absolute;
   left: 50%;
   top: 56%;
-  transform: translate(-48%, -42%);
-  display: inline-flex;
-  align-items: flex-end;
-  white-space: nowrap;
+  width: 100%;
+  overflow: hidden;
+  transform: translate(-50%, -42%);
   pointer-events: none;
+}
+
+.script-name-track {
+  display: flex;
+  width: max-content;
+  animation: name-marquee 24s linear infinite;
+  will-change: transform;
+}
+
+.script-name-group {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: flex-end;
+  padding-right: 1.5rem;
+  white-space: nowrap;
 }
 
 .script-name {
@@ -433,23 +495,19 @@ button {
   font-size: clamp(2.1rem, 5.4vw, 4.3rem);
   color: #ffffff;
   line-height: 1;
-  animation: name-float 4.8s ease-in-out infinite;
   text-shadow:
     0 2px 12px rgba(15, 37, 68, 0.6),
     0 0 3px rgba(15, 37, 68, 0.85);
   -webkit-text-stroke: 0.6px rgba(15, 37, 68, 0.25);
 }
 
-@keyframes name-float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-3deg);
-    text-shadow: 0 2px 12px rgba(15, 37, 68, 0.6), 0 0 3px rgba(15, 37, 68, 0.85);
+@keyframes name-marquee {
+  from {
+    transform: translateX(-50%);
   }
 
-  50% {
-    transform: translateY(-7px) rotate(-1deg);
-    text-shadow: 0 4px 18px rgba(15, 37, 68, 0.72), 0 0 8px rgba(255, 255, 255, 0.45);
+  to {
+    transform: translateX(0);
   }
 }
 
@@ -567,9 +625,9 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 10px 16px;
+  padding: 12px 19px;
   border-radius: 999px;
-  font-size: 0.84rem;
+  font-size: 0.96rem;
   font-weight: 700;
   background: var(--royal-accent);
   color: #ffffff;
@@ -583,7 +641,7 @@ button {
 }
 
 .cv-preview span {
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   line-height: 1;
 }
 
@@ -1575,7 +1633,11 @@ button {
 
 @media (prefers-reduced-motion: reduce) {
   .wave,
-  .script-name {
+  .script-name-track {
+    animation: none;
+  }
+
+  .wave.wave-hero-tr path {
     animation: none;
   }
 }
