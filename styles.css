@@ -63,6 +63,17 @@ img {
   max-width: 100%;
 }
 
+@keyframes image-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -5px;
+  }
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -677,6 +688,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
+  animation: image-float 5.4s ease-in-out infinite;
 }
 
 .profile-wave-ring {
@@ -875,6 +887,23 @@ button {
   background: #ffffff;
   box-shadow: var(--shadow-soft);
   transition: transform 0.28s ease, box-shadow 0.28s ease;
+  animation: image-float 5.8s ease-in-out infinite;
+}
+
+.project-item:nth-child(2) .project-thumb-wrap {
+  animation-delay: -1s;
+}
+
+.project-item:nth-child(3) .project-thumb-wrap {
+  animation-delay: -2s;
+}
+
+.project-item:nth-child(4) .project-thumb-wrap {
+  animation-delay: -3s;
+}
+
+.project-item:nth-child(5) .project-thumb-wrap {
+  animation-delay: -4s;
 }
 
 .project-thumb {
@@ -1014,6 +1043,7 @@ button {
   border-radius: 14px;
   box-shadow: 0 14px 28px rgba(15, 37, 68, 0.14);
   transition: transform 0.35s ease;
+  animation: image-float 6.2s ease-in-out -1.6s infinite;
 }
 
 .collage-frame:hover {
@@ -1336,6 +1366,7 @@ button {
   object-fit: cover;
   border-radius: 16px;
   box-shadow: var(--shadow-soft);
+  animation: image-float 5.6s ease-in-out -2.2s infinite;
 }
 
 .modal-body {
@@ -1633,7 +1664,11 @@ button {
 
 @media (prefers-reduced-motion: reduce) {
   .wave,
-  .script-name-track {
+  .script-name-track,
+  .profile-frame,
+  .project-thumb-wrap,
+  .collage-frame,
+  .modal-media img {
     animation: none;
   }
 
