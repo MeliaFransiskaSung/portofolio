@@ -43,6 +43,16 @@ const PORTFOLIO_PROJECTS = [
     description:
       'Proyek hackathon internal UTDI untuk membantu mengatasi antrean di klinik dan rumah sakit melalui sistem digital. Berkontribusi pada Operator Panel dan TV Display, termasuk pemilihan loket, pemanggilan nomor antrean, pemantauan status pasien, serta tampilan nomor panggilan dengan suara otomatis.',
     tools: ['Hackathon Internal UTDI', 'Operator Panel', 'TV Display', 'Digital Queue']
+  },
+  {
+    category: 'UI/UX Design',
+    title: 'MyPocket',
+    client: 'Konsep Aplikasi Keuangan Mahasiswa',
+    year: '2026',
+    image: 'assets/mypocket-app.png',
+    description:
+      'MyPocket merupakan ide aplikasi yang ditujukan untuk membantu mahasiswa mengelola keuangan sehari-hari dengan lebih praktis. Aplikasi ini dirancang dengan fitur pencatatan pengeluaran, ringkasan anggaran, rekomendasi tempat makan terjangkau, dan pengingat batas pengeluaran. Perancangan dilakukan berdasarkan kebutuhan pengguna agar aplikasi mudah dipahami dan sesuai dengan kebiasaan mahasiswa.',
+    tools: ['UI/UX Design', 'Mobile App', 'Personal Finance']
   }
 ];
 
