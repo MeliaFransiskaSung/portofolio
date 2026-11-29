@@ -210,6 +210,8 @@ button {
   position: absolute;
   pointer-events: none;
   z-index: 0;
+  transform-origin: center;
+  animation: wave-drift 8s ease-in-out infinite;
 }
 
 .wave-hero-tr {
@@ -217,6 +219,7 @@ button {
   right: 0;
   width: 410px;
   height: auto;
+  transform-origin: top right;
 }
 
 .wave-hero-bl {
@@ -224,48 +227,67 @@ button {
   left: 0;
   width: 300px;
   height: auto;
+  transform-origin: bottom left;
 }
 
 .wave-about-bl {
   bottom: 0;
   left: 0;
   width: 195px;
+  transform-origin: bottom left;
 }
 
 .wave-about-br {
   bottom: 0;
   right: 0;
   width: 145px;
+  transform-origin: bottom right;
 }
 
 .wave-skills-br {
   bottom: 0;
   right: 0;
   width: 185px;
+  transform-origin: bottom right;
 }
 
 .wave-projects-bl {
   bottom: 0;
   left: 0;
   width: 175px;
+  transform-origin: bottom left;
 }
 
 .wave-exp-br {
   bottom: 0;
   right: 0;
   width: 220px;
+  transform-origin: bottom right;
 }
 
 .wave-services-bl {
   bottom: 0;
   left: 0;
   width: 205px;
+  transform-origin: bottom left;
 }
 
 .wave-contact-br {
   bottom: 0;
   right: 0;
   width: 220px;
+  transform-origin: bottom right;
+}
+
+@keyframes wave-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.025);
+  }
 }
 
 /* Shared Typography & Lines */
@@ -411,11 +433,24 @@ button {
   font-size: clamp(2.1rem, 5.4vw, 4.3rem);
   color: #ffffff;
   line-height: 1;
-  transform: rotate(-3deg);
+  animation: name-float 4.8s ease-in-out infinite;
   text-shadow:
     0 2px 12px rgba(15, 37, 68, 0.6),
     0 0 3px rgba(15, 37, 68, 0.85);
   -webkit-text-stroke: 0.6px rgba(15, 37, 68, 0.25);
+}
+
+@keyframes name-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+    text-shadow: 0 2px 12px rgba(15, 37, 68, 0.6), 0 0 3px rgba(15, 37, 68, 0.85);
+  }
+
+  50% {
+    transform: translateY(-7px) rotate(-1deg);
+    text-shadow: 0 4px 18px rgba(15, 37, 68, 0.72), 0 0 8px rgba(255, 255, 255, 0.45);
+  }
 }
 
 .hero-heart-doodle {
@@ -1535,5 +1570,12 @@ button {
 
   .modal-media img {
     max-height: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave,
+  .script-name {
+    animation: none;
   }
 }
