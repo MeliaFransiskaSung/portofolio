@@ -168,13 +168,11 @@ function initScrollSpy() {
 /* ==================== SMOOTH REVEAL ON SCROLL ==================== */
 function initScrollReveal() {
   const reveals = document.querySelectorAll('.reveal');
-  const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
 
   if (!('IntersectionObserver' in window)) return;
 
   reveals.forEach((el) => {
-    const rect = el.getBoundingClientRect();
-    if (rect.top > viewportHeight * 0.95) {
+    if (el.id !== 'hero') {
       el.classList.add('reveal-pending');
     }
   });
@@ -188,14 +186,22 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.08 }
+    { rootMargin: '0px 0px -60% 0px', threshold: 0.08 }
   );
 
-  reveals.forEach((el) => {
-    if (el.classList.contains('reveal-pending')) {
-      observer.observe(el);
-    }
-  });
+  function observePendingReveals() {
+    reveals.forEach((el) => {
+      if (el.classList.contains('reveal-pending')) {
+        observer.observe(el);
+      }
+    });
+  }
+
+  if (window.scrollY > 0) {
+    observePendingReveals();
+  } else {
+    window.addEventListener('scroll', observePendingReveals, { once: true, passive: true });
+  }
 }
 
 /* ==================== PROJECT MODAL PREVIEW ==================== */
