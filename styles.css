@@ -202,20 +202,24 @@ button {
 /* Reveal Animation (only hides below-fold cards when JS marks .reveal-pending) */
 .reveal {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
   transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal.reveal-pending {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translate3d(0, 44px, 0) scale(0.985);
 }
 
 .reveal.reveal-pending.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.two-card-row > .reveal:nth-child(2) {
+  transition-delay: 120ms;
 }
 
 /* Organic Corner Waves */
