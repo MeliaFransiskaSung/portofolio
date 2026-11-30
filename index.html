@@ -645,6 +645,38 @@
     </div>
   </main>
 
+  <!-- ==================== WELCOME INTRO ==================== -->
+  <div class="welcome-overlay" id="welcomeOverlay" hidden>
+    <section
+      class="welcome-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="welcomeTitle"
+      aria-describedby="welcomeDescription"
+    >
+      <button type="button" class="welcome-close" id="welcomeClose" aria-label="Close welcome message">&times;</button>
+
+      <div class="welcome-illustration" aria-hidden="true">
+        <span class="welcome-sparkle welcome-sparkle-left">&star;</span>
+        <div class="welcome-sticker"><span>&#10047;</span></div>
+        <span class="welcome-sparkle welcome-sparkle-right">&hearts;</span>
+      </div>
+
+      <p class="welcome-eyebrow">A little hello from me</p>
+      <h1 class="welcome-title" id="welcomeTitle">
+        Welcome to my
+        <span>Portfolio &amp; CV!</span>
+      </h1>
+      <p class="welcome-description" id="welcomeDescription">
+        I'm Melia Fransiska Sung, a UI/UX and poster designer. Take a look around!
+      </p>
+      <button type="button" class="welcome-cta" id="welcomeStart">
+        Let's Explore
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </section>
+  </div>
+
   <!-- ==================== PROJECT MODAL POPUP ==================== -->
   <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
     <div class="modal-dialog">

@@ -57,12 +57,72 @@ const PORTFOLIO_PROJECTS = [
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
+  initWelcomeIntro();
   initMobileNav();
   initScrollSpy();
   initScrollReveal();
   initProjectModal();
   initCopyEmail();
 });
+
+/* ==================== WELCOME INTRO ==================== */
+function initWelcomeIntro() {
+  const overlay = document.getElementById('welcomeOverlay');
+  const closeButton = document.getElementById('welcomeClose');
+  const startButton = document.getElementById('welcomeStart');
+  const navBrand = document.querySelector('.nav-brand');
+
+  if (!overlay || !closeButton || !startButton) return;
+  if (sessionStorage.getItem('welcomeIntroSeen') === 'true') return;
+
+  sessionStorage.setItem('welcomeIntroSeen', 'true');
+
+  const previousOverflow = document.body.style.overflow;
+  overlay.hidden = false;
+  document.body.style.overflow = 'hidden';
+
+  requestAnimationFrame(() => {
+    overlay.classList.add('open');
+    startButton.focus();
+  });
+
+  function closeWelcome() {
+    if (overlay.hidden) return;
+
+    overlay.classList.remove('open');
+    document.body.style.overflow = previousOverflow;
+    if (navBrand) navBrand.focus();
+
+    setTimeout(() => {
+      if (!overlay.classList.contains('open')) {
+        overlay.hidden = true;
+      }
+    }, 350);
+  }
+
+  closeButton.addEventListener('click', closeWelcome);
+  startButton.addEventListener('click', closeWelcome);
+
+  overlay.addEventListener('click', (event) => {
+    if (event.target === overlay) closeWelcome();
+  });
+
+  overlay.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab') return;
+
+    if (event.shiftKey && document.activeElement === closeButton) {
+      event.preventDefault();
+      startButton.focus();
+    } else if (!event.shiftKey && document.activeElement === startButton) {
+      event.preventDefault();
+      closeButton.focus();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeWelcome();
+  });
+}
 
 /* ==================== MOBILE NAVIGATION ==================== */
 function initMobileNav() {
