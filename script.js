@@ -110,6 +110,8 @@ function initScrollReveal() {
   const reveals = document.querySelectorAll('.reveal');
   const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
 
+  if (!('IntersectionObserver' in window)) return;
+
   reveals.forEach((el) => {
     const rect = el.getBoundingClientRect();
     if (rect.top > viewportHeight * 0.95) {
