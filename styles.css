@@ -1012,115 +1012,6 @@ button {
   color: var(--navy-dark);
 }
 
-/* ==================== F. CERTIFICATES SECTION ==================== */
-.certificate-count {
-  color: var(--text-muted);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.certificate-intro {
-  max-width: 680px;
-  margin: -10px 0 24px;
-  color: var(--text-body);
-  font-size: 0.9rem;
-}
-
-.certificate-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.certificate-item {
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid rgba(164, 194, 244, 0.55);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.78);
-  box-shadow: var(--shadow-soft);
-  transition: transform 0.28s ease, box-shadow 0.28s ease;
-}
-
-.certificate-item:nth-child(2) {
-  transition-delay: 90ms;
-}
-
-.certificate-item:nth-child(3) {
-  transition-delay: 180ms;
-}
-
-.certificate-item:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 28px rgba(15, 37, 68, 0.14);
-}
-
-.certificate-image-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: #ffffff;
-}
-
-.certificate-image-link:focus-visible {
-  outline: 3px solid var(--royal-accent);
-  outline-offset: -3px;
-}
-
-.certificate-image-link img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  transition: transform 0.35s ease;
-}
-
-.certificate-image-link:hover img {
-  transform: scale(1.035);
-}
-
-.certificate-content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-height: 205px;
-  padding: 18px;
-}
-
-.certificate-type {
-  margin-bottom: 9px;
-  color: var(--royal-accent);
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.certificate-title {
-  margin-bottom: 8px;
-  color: var(--navy-dark);
-  font-size: 1rem;
-  font-weight: 800;
-  line-height: 1.35;
-}
-
-.certificate-description {
-  color: var(--text-body);
-  font-size: 0.82rem;
-  line-height: 1.6;
-}
-
-.certificate-date {
-  margin-top: auto;
-  padding-top: 14px;
-  color: var(--text-muted);
-  font-size: 0.74rem;
-  font-weight: 700;
-}
-
 /* ==================== E. EXPERIENCE SECTION ==================== */
 .experience-layout {
   position: relative;
@@ -1808,10 +1699,6 @@ button {
     gap: 18px;
   }
 
-  .certificate-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .services-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1822,12 +1709,6 @@ button {
 
   .modal-media img {
     max-height: 260px;
-  }
-}
-
-@media (max-width: 520px) {
-  .certificate-grid {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -1846,18 +1727,6 @@ button {
 
   .wave.wave-hero-tr path {
     animation: none;
-  }
-
-  .certificate-item:hover {
-    transform: none;
-  }
-
-  .certificate-item {
-    transition: none;
-  }
-
-  .certificate-image-link img {
-    transition: none;
   }
 
   .reveal.reveal-pending {
