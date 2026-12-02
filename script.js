@@ -91,7 +91,10 @@ function initThemeToggle() {
     toggle.title = isDark ? 'Aktifkan mode siang' : 'Aktifkan mode malam';
   }
 
-  applyTheme(localStorage.getItem('portfolioTheme') === 'dark' ? 'dark' : 'light');
+  const savedTheme = localStorage.getItem('portfolioTheme');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initialTheme = savedTheme === 'dark' || (savedTheme !== 'light' && prefersDark) ? 'dark' : 'light';
+  applyTheme(initialTheme);
 
   toggle.addEventListener('click', () => {
     const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
