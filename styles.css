@@ -238,11 +238,39 @@ html[data-theme='dark'] .night-sky {
   bottom: -34px;
 }
 
+html[data-theme='dark'] .night-cloud-left {
+  animation: cloud-drift-left 28s ease-in-out infinite alternate;
+}
+
 .night-cloud-right {
   right: -2%;
   bottom: -48px;
   transform: scale(0.72);
   opacity: 0.17;
+}
+
+html[data-theme='dark'] .night-cloud-right {
+  animation: cloud-drift-right 34s ease-in-out infinite alternate;
+}
+
+@keyframes cloud-drift-left {
+  from {
+    transform: translate3d(-14px, 0, 0);
+  }
+
+  to {
+    transform: translate3d(20px, -8px, 0);
+  }
+}
+
+@keyframes cloud-drift-right {
+  from {
+    transform: translate3d(16px, 0, 0) scale(0.72);
+  }
+
+  to {
+    transform: translate3d(-24px, -10px, 0) scale(0.72);
+  }
 }
 
 .nav-toggle span {
@@ -2105,6 +2133,10 @@ html[data-theme='dark'] .night-sky {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  html[data-theme='dark'] .night-cloud {
+    animation: none;
   }
 }
 
