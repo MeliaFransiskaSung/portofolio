@@ -20,6 +20,18 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="night-sky" aria-hidden="true">
+    <svg class="night-moon" viewBox="0 0 100 100" fill="none">
+      <path d="M77 55A34 34 0 1 1 45 13A26 26 0 0 0 77 55Z" fill="#F8E8B0" />
+    </svg>
+    <svg class="night-cloud night-cloud-left" viewBox="0 0 300 120" fill="none">
+      <path d="M53 94h190a35 35 0 0 0 0-70 48 48 0 0 0-91-5 39 39 0 0 0-70 18 29 29 0 0 0-29 57Z" fill="#C5D8F4" />
+    </svg>
+    <svg class="night-cloud night-cloud-right" viewBox="0 0 300 120" fill="none">
+      <path d="M53 94h190a35 35 0 0 0 0-70 48 48 0 0 0-91-5 39 39 0 0 0-70 18 29 29 0 0 0-29 57Z" fill="#C5D8F4" />
+    </svg>
+  </div>
+
   <!-- Floating SPA Navigation Pill (appears gently & anchors all sections) -->
   <nav class="floating-nav" aria-label="Navigasi Utama">
     <a href="#hero" class="nav-brand">Melia<span class="nav-dot">.</span></a>
@@ -37,6 +49,16 @@
       <li><a href="#services">Services</a></li>
       <li><a href="#contact" class="nav-cta">Contact</a></li>
     </ul>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Aktifkan mode malam" aria-pressed="false" title="Aktifkan mode malam">
+      <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" fill="currentColor" />
+        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+      <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z" fill="currentColor" />
+        <path d="m17.5 3 .5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5.5-1.5Z" fill="currentColor" />
+      </svg>
+    </button>
   </nav>
 
   <main class="portfolio-canvas">
@@ -369,6 +391,15 @@
             </div>
             <h3 class="project-label">MyPocket</h3>
           </button>
+
+          <button type="button" class="project-item reveal" data-project-index="5">
+            <div class="project-thumb-wrap">
+              <img src="assets/deadlinebuddy.png" alt="Mockup website DeadlineBuddy untuk mengatur tugas dan memantau hitung mundur deadline" class="project-thumb" />
+              <span class="project-hover-pill">Lihat Detail</span>
+            </div>
+            <h3 class="project-label">DeadlineBuddy</h3>
+          </button>
+
         </div>
       </section>
 
@@ -438,6 +469,15 @@
                   <h3>Proyek UI/UX MyPocket</h3>
                   <p class="timeline-meta">Konsep Aplikasi Keuangan Mahasiswa &nbsp;|&nbsp; 2026</p>
                   <p class="timeline-desc">Merancang konsep aplikasi untuk membantu mahasiswa mengelola keuangan sehari-hari melalui pencatatan pengeluaran, ringkasan anggaran, rekomendasi tempat makan terjangkau, dan pengingat batas pengeluaran.</p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <div class="timeline-content">
+                  <h3>DeadlineBuddy</h3>
+                  <p class="timeline-meta">Proyek Website Mandiri &nbsp;|&nbsp; 2026</p>
+                  <p class="timeline-desc">Membuat website untuk membantu mahasiswa mencatat tugas, mengatur deadline, dan memantau hitung mundur waktu pengumpulan.</p>
                 </div>
               </div>
 
@@ -698,6 +738,9 @@
         <h3 class="modal-title" id="modalTitle"></h3>
         <p class="modal-client" id="modalClient"></p>
         <p class="modal-description" id="modalDescription"></p>
+        <a class="modal-project-link" id="modalProjectLink" href="" target="_blank" rel="noopener noreferrer" hidden>
+          Lihat Website <span aria-hidden="true">&nearr;</span>
+        </a>
 
         <div class="modal-tools" id="modalTools"></div>
 

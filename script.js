@@ -10,6 +10,7 @@ const PORTFOLIO_PROJECTS = [
     client: 'Proyek Aplikasi Keuangan Mahasiswa',
     year: '2026',
     image: 'assets/project-hamat-uiux.png',
+    link: 'https://meliafransiskasung.github.io/uangku/login/',
     description:
       'Desain splash screen dan antarmuka aplikasi Hamat Mahasiswa untuk membantu mahasiswa mengelola uang saku dengan mudah. Konsep visual menggunakan ilustrasi, palet hijau-biru segar, dan visualisasi keuangan yang sederhana agar aktivitas pencatatan terasa nyaman.',
     tools: ['Figma', 'UI Design', 'Prototype', 'Mobile App']
@@ -53,10 +54,22 @@ const PORTFOLIO_PROJECTS = [
     description:
       'MyPocket merupakan ide aplikasi yang ditujukan untuk membantu mahasiswa mengelola keuangan sehari-hari dengan lebih praktis. Aplikasi ini dirancang dengan fitur pencatatan pengeluaran, ringkasan anggaran, rekomendasi tempat makan terjangkau, dan pengingat batas pengeluaran. Perancangan dilakukan berdasarkan kebutuhan pengguna agar aplikasi mudah dipahami dan sesuai dengan kebiasaan mahasiswa.',
     tools: ['UI/UX Design', 'Mobile App', 'Personal Finance']
+  },
+  {
+    category: 'Web Development',
+    title: 'DeadlineBuddy',
+    client: 'Proyek Mandiri',
+    year: '2026',
+    image: 'assets/deadlinebuddy.png',
+    link: 'https://deadlinebuddy.meliafransiska9406.workers.dev/',
+    description:
+      'Website mandiri untuk membantu mahasiswa mengatur tugas dan mengingat deadline. Pengguna dapat mencatat tugas, mata kuliah atau kegiatan, serta waktu pengumpulan dan memantau hitung mundurnya. Tagline: “Teman setia pengingat tugas agar tidak terlewat.”',
+    tools: ['Web Development', 'Manajemen Tugas', 'Pengingat Deadline']
   }
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
+  initThemeToggle();
   initWelcomeIntro();
   initMobileNav();
   initScrollSpy();
@@ -64,6 +77,28 @@ document.addEventListener('DOMContentLoaded', () => {
   initProjectModal();
   initCopyEmail();
 });
+
+/* ==================== THEME TOGGLE ==================== */
+function initThemeToggle() {
+  const toggle = document.getElementById('themeToggle');
+  if (!toggle) return;
+
+  function applyTheme(theme) {
+    const isDark = theme === 'dark';
+    document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+    toggle.setAttribute('aria-pressed', String(isDark));
+    toggle.setAttribute('aria-label', isDark ? 'Aktifkan mode siang' : 'Aktifkan mode malam');
+    toggle.title = isDark ? 'Aktifkan mode siang' : 'Aktifkan mode malam';
+  }
+
+  applyTheme(localStorage.getItem('portfolioTheme') === 'dark' ? 'dark' : 'light');
+
+  toggle.addEventListener('click', () => {
+    const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('portfolioTheme', nextTheme);
+    applyTheme(nextTheme);
+  });
+}
 
 /* ==================== WELCOME INTRO ==================== */
 function initWelcomeIntro() {
@@ -214,6 +249,7 @@ function initProjectModal() {
   const modalTitle = document.getElementById('modalTitle');
   const modalClient = document.getElementById('modalClient');
   const modalDescription = document.getElementById('modalDescription');
+  const modalProjectLink = document.getElementById('modalProjectLink');
   const modalTools = document.getElementById('modalTools');
   const modalPrev = document.getElementById('modalPrev');
   const modalNext = document.getElementById('modalNext');
@@ -235,6 +271,14 @@ function initProjectModal() {
     modalTitle.textContent = item.title;
     modalClient.textContent = `Klien: ${item.client}`;
     modalDescription.textContent = item.description;
+
+    if (item.link) {
+      modalProjectLink.href = item.link;
+      modalProjectLink.hidden = false;
+    } else {
+      modalProjectLink.removeAttribute('href');
+      modalProjectLink.hidden = true;
+    }
 
     modalTools.innerHTML = '';
     item.tools.forEach((tool) => {
